@@ -26,12 +26,8 @@ body {
     max-width: 500px;
 }
 
-h1 {
-    color: #ff4d6d;
-}
-
 button {
-    margin-top: 20px;
+    margin: 10px;
     padding: 10px 20px;
     border: none;
     border-radius: 20px;
@@ -56,29 +52,40 @@ input {
 
 <body>
 
+<!-- LOGIN -->
 <div class="container" id="login">
-    <h1>Área secreta ❤️</h1>
-    <p>Digite a senha para entrar</p>
+    <h2>Para minha princesa...</h2>
+    <p>Uma dica: lembra de quando a gente começou a se falar?</p>
     <input type="password" id="senha" placeholder="Senha">
     <br><br>
     <button onclick="verificarSenha()">Entrar</button>
 </div>
 
-<div class="container hidden" id="conteudo">
-    <h1>Marina ❤️</h1>
+<!-- PEDIDO -->
+<div class="container hidden" id="pedido">
+    <h2>Você quer casar comigo? 💍</h2>
+    <button onclick="respostaSim()">Sim</button>
+    <button onclick="respostaNao()">Não</button>
+</div>
+
+<!-- CONFIRMAÇÃO -->
+<div class="container hidden" id="confirmacao">
+    <h2>Sabia que você diria sim, usufruindo do seu livre arbítrio 😌</h2>
+    <button onclick="mostrarTexto()">Prosseguir</button>
+</div>
+
+<!-- TEXTO FINAL -->
+<div class="container hidden" id="final">
     <p>
-        Desde 24/01 minha vida mudou.
-        Você é minha escolha diária, minha paz e meu amor.
+    Se esse site existe, é porque você existe, tudo que você toca vira algo especial.<br><br>
+    Mas nada nesse mundo é mais incrível do que o seu coração.<br><br>
+    Eu admiro que você é uma garota forte, uma garota doce e tem seu jeito único de enxergar o mundo.<br><br>
+    Você é luz nos meus dias difíceis, paz nas minhas tempestades e sorriso nas minhas manhãs.<br><br>
+    Se você chegou até aqui, quero que saiba:<br>
+    por trás de tudo isso tem a pessoa mais maravilhosa que eu já conheci.<br><br>
+    E eu tenho a sorte de poder chamar você de minha.<br><br>
+    <b>Eu te amo, hoje e sempre. 🤍</b>
     </p>
-
-    <p id="contador"></p>
-
-    <p><b>Eu escolheria você em todas as vidas possíveis. 💍</b></p>
-
-    <!-- Música -->
-    <iframe width="0" height="0" 
-    src="https://www.youtube.com/embed/6gR6o3gQ0Yc?autoplay=1&loop=1&playlist=6gR6o3gQ0Yc" 
-    frameborder="0" allow="autoplay"></iframe>
 </div>
 
 <script>
@@ -86,20 +93,24 @@ function verificarSenha() {
     var senha = document.getElementById("senha").value;
     if (senha === "2401") {
         document.getElementById("login").classList.add("hidden");
-        document.getElementById("conteudo").classList.remove("hidden");
-        iniciarContador();
+        document.getElementById("pedido").classList.remove("hidden");
     } else {
-        alert("Senha incorreta 😡");
+        alert("NÃO LEMBRA NEM DE QUANDO A GNT COMEÇOU A CONVERSAR DONA MARINA?");
     }
 }
 
-function iniciarContador() {
-    var dataInicio = new Date("2026-01-24");
-    var hoje = new Date();
-    var diferenca = hoje - dataInicio;
-    var dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
-    document.getElementById("contador").innerHTML =
-        "Estamos juntos há " + dias + " dias 💖";
+function respostaNao() {
+    alert("Erro fatal: opção inválida 💀");
+}
+
+function respostaSim() {
+    document.getElementById("pedido").classList.add("hidden");
+    document.getElementById("confirmacao").classList.remove("hidden");
+}
+
+function mostrarTexto() {
+    document.getElementById("confirmacao").classList.add("hidden");
+    document.getElementById("final").classList.remove("hidden");
 }
 </script>
 
