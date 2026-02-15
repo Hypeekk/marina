@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Marina ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+.container {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    max-width: 500px;
+}
+
+h1 {
+    color: #ff4d6d;
+}
+
+button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.hidden {
+    display: none;
+}
+
+input {
+    padding: 8px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="login">
+    <h1>Área secreta ❤️</h1>
+    <p>Digite a senha para entrar</p>
+    <input type="password" id="senha" placeholder="Senha">
+    <br><br>
+    <button onclick="verificarSenha()">Entrar</button>
+</div>
+
+<div class="container hidden" id="conteudo">
+    <h1>Marina ❤️</h1>
+    <p>
+        Desde 24/01 minha vida mudou.
+        Você é minha escolha diária, minha paz e meu amor.
+    </p>
+
+    <p id="contador"></p>
+
+    <p><b>Eu escolheria você em todas as vidas possíveis. 💍</b></p>
+
+    <!-- Música -->
+    <iframe width="0" height="0" 
+    src="https://www.youtube.com/embed/6gR6o3gQ0Yc?autoplay=1&loop=1&playlist=6gR6o3gQ0Yc" 
+    frameborder="0" allow="autoplay"></iframe>
+</div>
+
+<script>
+function verificarSenha() {
+    var senha = document.getElementById("senha").value;
+    if (senha === "2401") {
+        document.getElementById("login").classList.add("hidden");
+        document.getElementById("conteudo").classList.remove("hidden");
+        iniciarContador();
+    } else {
+        alert("Senha incorreta 😡");
+    }
+}
+
+function iniciarContador() {
+    var dataInicio = new Date("2026-01-24");
+    var hoje = new Date();
+    var diferenca = hoje - dataInicio;
+    var dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
+    document.getElementById("contador").innerHTML =
+        "Estamos juntos há " + dias + " dias 💖";
+}
+</script>
+
+</body>
+</html>
