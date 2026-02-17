@@ -1,118 +1,49 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Para Marina ❤️</title>
+export default function DeclaracaoMarina() {
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-black via-zinc-900 to-black text-white flex flex-col items-center justify-center p-6">
+      <div className="max-w-3xl w-full bg-zinc-950/60 backdrop-blur-xl rounded-3xl shadow-2xl p-10 border border-zinc-800">
+        <h1 className="text-4xl md:text-6xl font-bold text-center mb-6">
+          Para minha princesa... 💌
+        </h1>
 
-<style>
-body {
-    margin: 0;
-    padding: 0;
-    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
-    font-family: Arial, sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    text-align: center;
+        <p className="text-lg md:text-xl text-zinc-300 text-center mb-8">
+          Lembra de quando a gente começou a se falar?
+        </p>
+
+        <div className="space-y-6 text-zinc-200 text-base md:text-lg leading-relaxed">
+          <p>
+            Eu nem imaginava que aquela conversa aleatória ia virar a coisa mais importante da minha vida.
+            Você entrou de um jeito tão natural... e quando eu percebi, já tava completamente rendido.
+          </p>
+
+          <p>
+            Cada ligação, cada risada, cada discussão boba que a gente resolve depois... tudo isso constrói a nossa história.
+            E eu não trocaria isso por nada nesse mundo.
+          </p>
+
+          <p>
+            Mesmo de longe, você consegue ser meu lugar favorito.
+            Meu descanso. Minha paz. Minha motivação pra ser melhor todos os dias.
+          </p>
+
+          <p className="font-semibold text-white">
+            Eu escolho você. Hoje. Amanhã. E todas as vezes que a vida perguntar.
+          </p>
+        </div>
+
+        <div className="mt-10 flex flex-col items-center gap-4">
+          <button
+            onClick={() => alert("EU TE AMO MAIS QUE TUDO, DONA MARINA 💖")}
+            className="px-8 py-4 bg-white text-black font-bold rounded-2xl hover:scale-105 transition-all duration-300 shadow-xl"
+          >
+            Clica aqui se você me ama 💞
+          </button>
+
+          <p className="text-sm text-zinc-500 mt-4">
+            Feito com amor, exclusivamente pra você.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
 }
-
-.container {
-    background: white;
-    padding: 40px;
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-    max-width: 500px;
-}
-
-button {
-    margin: 10px;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 20px;
-    background: #ff4d6d;
-    color: white;
-    cursor: pointer;
-    font-size: 16px;
-}
-
-.hidden {
-    display: none;
-}
-
-input {
-    padding: 8px;
-    border-radius: 10px;
-    border: 1px solid #ccc;
-    text-align: center;
-}
-</style>
-</head>
-
-<body>
-
-<!-- LOGIN -->
-<div class="container" id="login">
-    <h2>Para minha princesa...</h2>
-    <p>Uma dica: lembra de quando a gente começou a se falar?</p>
-    <input type="password" id="senha" placeholder="Senha">
-    <br><br>
-    <button onclick="verificarSenha()">Entrar</button>
-</div>
-
-<!-- PEDIDO -->
-<div class="container hidden" id="pedido">
-    <h2>Você quer casar comigo? 💍</h2>
-    <button onclick="respostaSim()">Sim</button>
-    <button onclick="respostaNao()">Não</button>
-</div>
-
-<!-- CONFIRMAÇÃO -->
-<div class="container hidden" id="confirmacao">
-    <h2>Sabia que você diria sim, usufruindo do seu livre arbítrio 😌</h2>
-    <button onclick="mostrarTexto()">Prosseguir</button>
-</div>
-
-<!-- TEXTO FINAL -->
-<div class="container hidden" id="final">
-    <p>
-    Se esse site existe, é porque você existe, tudo que você toca vira algo especial.<br><br>
-    Mas nada nesse mundo é mais incrível do que o seu coração.<br><br>
-    Eu admiro que você é uma garota forte, uma garota doce e tem seu jeito único de enxergar o mundo.<br><br>
-    Você é luz nos meus dias difíceis, paz nas minhas tempestades e sorriso nas minhas manhãs.<br><br>
-    Se você chegou até aqui, quero que saiba:<br>
-    por trás de tudo isso tem a pessoa mais maravilhosa que eu já conheci.<br><br>
-    E eu tenho a sorte de poder chamar você de minha.<br><br>
-    <b>Eu te amo, hoje e sempre. 🤍</b>
-    </p>
-</div>
-
-<script>
-function verificarSenha() {
-    var senha = document.getElementById("senha").value;
-    if (senha === "2401") {
-        document.getElementById("login").classList.add("hidden");
-        document.getElementById("pedido").classList.remove("hidden");
-    } else {
-        alert("NÃO LEMBRA NEM DE QUANDO A GNT COMEÇOU A CONVERSAR DONA MARINA?");
-    }
-}
-
-function respostaNao() {
-    alert("Erro fatal: opção inválida 💀");
-}
-
-function respostaSim() {
-    document.getElementById("pedido").classList.add("hidden");
-    document.getElementById("confirmacao").classList.remove("hidden");
-}
-
-function mostrarTexto() {
-    document.getElementById("confirmacao").classList.add("hidden");
-    document.getElementById("final").classList.remove("hidden");
-}
-</script>
-
-</body>
-</html>
