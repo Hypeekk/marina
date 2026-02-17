@@ -1,49 +1,194 @@
-export default function DeclaracaoMarina() {
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+
+// ==============================
+// SISTEMA SUPREMO DA MARINA V3
+// ==============================
+
+export default function UniversoDaMarina() {
+  const [step, setStep] = useState(0);
+  const [timeTogether, setTimeTogether] = useState("");
+  const [showHearts, setShowHearts] = useState(false);
+  const [unlocked, setUnlocked] = useState(false);
+  const [password, setPassword] = useState("");
+
+  // Data fictícia de quando começaram a conversar
+  const startDate = new Date("2024-01-01T00:00:00");
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      const now = new Date();
+      const diff = now - startDate;
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      setTimeTogether(`${days} dias ${hours}h ${minutes}m ${seconds}s`);
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  function checkPassword() {
+    if (password.toLowerCase() === "01/01/2024") {
+      setUnlocked(true);
+    } else {
+      alert("NÃO LEMBRA NEM DE QUANDO A GNT COMEÇOU A CONVERSAR DONA MARINA?");
+    }
+  }
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-black via-zinc-900 to-black text-white flex flex-col items-center justify-center p-6">
-      <div className="max-w-3xl w-full bg-zinc-950/60 backdrop-blur-xl rounded-3xl shadow-2xl p-10 border border-zinc-800">
-        <h1 className="text-4xl md:text-6xl font-bold text-center mb-6">
-          Para minha princesa... 💌
-        </h1>
+    <div className="min-h-screen bg-black text-white overflow-hidden relative">
+      <BackgroundStars />
 
-        <p className="text-lg md:text-xl text-zinc-300 text-center mb-8">
-          Lembra de quando a gente começou a se falar?
-        </p>
-
-        <div className="space-y-6 text-zinc-200 text-base md:text-lg leading-relaxed">
-          <p>
-            Eu nem imaginava que aquela conversa aleatória ia virar a coisa mais importante da minha vida.
-            Você entrou de um jeito tão natural... e quando eu percebi, já tava completamente rendido.
+      {!unlocked ? (
+        <div className="flex flex-col items-center justify-center h-screen gap-6 p-6">
+          <h1 className="text-4xl md:text-6xl font-bold text-center">
+            Para minha princesa... 💌
+          </h1>
+          <p className="text-zinc-400 text-center">
+            Lembra de quando a gente começou a se falar?
           </p>
-
-          <p>
-            Cada ligação, cada risada, cada discussão boba que a gente resolve depois... tudo isso constrói a nossa história.
-            E eu não trocaria isso por nada nesse mundo.
-          </p>
-
-          <p>
-            Mesmo de longe, você consegue ser meu lugar favorito.
-            Meu descanso. Minha paz. Minha motivação pra ser melhor todos os dias.
-          </p>
-
-          <p className="font-semibold text-white">
-            Eu escolho você. Hoje. Amanhã. E todas as vezes que a vida perguntar.
-          </p>
-        </div>
-
-        <div className="mt-10 flex flex-col items-center gap-4">
+          <input
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Digite a data..."
+            className="px-6 py-3 rounded-2xl text-black"
+          />
           <button
-            onClick={() => alert("EU TE AMO MAIS QUE TUDO, DONA MARINA 💖")}
-            className="px-8 py-4 bg-white text-black font-bold rounded-2xl hover:scale-105 transition-all duration-300 shadow-xl"
+            onClick={checkPassword}
+            className="px-8 py-3 bg-white text-black rounded-2xl font-bold hover:scale-105 transition"
           >
-            Clica aqui se você me ama 💞
+            Desbloquear 💞
           </button>
-
-          <p className="text-sm text-zinc-500 mt-4">
-            Feito com amor, exclusivamente pra você.
-          </p>
         </div>
+      ) : (
+        <MainContent
+          step={step}
+          setStep={setStep}
+          timeTogether={timeTogether}
+          showHearts={showHearts}
+          setShowHearts={setShowHearts}
+        />
+      )}
+    </div>
+  );
+}
+
+// ==============================
+// CONTEÚDO PRINCIPAL
+// ==============================
+
+function MainContent({ step, setStep, timeTogether, showHearts, setShowHearts }) {
+  const sections = [
+    "Eu nem imaginava que aquela conversa aleatória ia virar o centro da minha vida.",
+    "Você virou meu lugar favorito mesmo estando longe.",
+    "Cada risada, cada discussão boba, cada reconciliação construiu a gente.",
+    "Eu escolho você. Hoje. Amanhã. Sempre.",
+  ];
+
+  return (
+    <div className="flex flex-col items-center justify-center min-h-screen p-8 text-center gap-10">
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={step}
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -40 }}
+          transition={{ duration: 0.8 }}
+          className="text-2xl md:text-4xl font-semibold max-w-3xl"
+        >
+          {sections[step]}
+        </motion.div>
+      </AnimatePresence>
+
+      <div className="flex gap-4 flex-wrap justify-center">
+        {step < sections.length - 1 && (
+          <button
+            onClick={() => setStep(step + 1)}
+            className="px-6 py-3 bg-white text-black rounded-2xl font-bold hover:scale-110 transition"
+          >
+            Continuar
+          </button>
+        )}
+
+        {step === sections.length - 1 && (
+          <button
+            onClick={() => setShowHearts(true)}
+            className="px-6 py-3 bg-pink-500 rounded-2xl font-bold hover:scale-110 transition"
+          >
+            Revelação Final 💖
+          </button>
+        )}
       </div>
+
+      <div className="mt-10 text-zinc-400">
+        <p>Tempo juntos:</p>
+        <p className="text-xl font-bold">{timeTogether}</p>
+      </div>
+
+      {showHearts && <HeartExplosion />}
+    </div>
+  );
+}
+
+// ==============================
+// EXPLOSÃO DE CORAÇÕES
+// ==============================
+
+function HeartExplosion() {
+  const hearts = Array.from({ length: 50 });
+
+  return (
+    <div className="absolute inset-0 pointer-events-none overflow-hidden">
+      {hearts.map((_, i) => (
+        <motion.div
+          key={i}
+          initial={{ y: 0, opacity: 1 }}
+          animate={{ y: -800, opacity: 0 }}
+          transition={{ duration: 4, delay: i * 0.05 }}
+          className="absolute left-1/2 text-3xl"
+          style={{ marginLeft: Math.random() * 400 - 200 }}
+        >
+          💖
+        </motion.div>
+      ))}
+
+      <motion.div
+        initial={{ scale: 0 }}
+        animate={{ scale: 1 }}
+        transition={{ duration: 1 }}
+        className="absolute inset-0 flex items-center justify-center text-5xl md:text-7xl font-bold text-center px-6"
+      >
+        Eu te amo mais do que qualquer coisa nesse mundo, Marina.
+      </motion.div>
+    </div>
+  );
+}
+
+// ==============================
+// FUNDO ESTRELADO ANIMADO
+// ==============================
+
+function BackgroundStars() {
+  const stars = Array.from({ length: 120 });
+
+  return (
+    <div className="absolute inset-0 -z-10">
+      {stars.map((_, i) => (
+        <div
+          key={i}
+          className="absolute bg-white rounded-full opacity-70 animate-pulse"
+          style={{
+            width: Math.random() * 3 + "px",
+            height: Math.random() * 3 + "px",
+            top: Math.random() * 100 + "%",
+            left: Math.random() * 100 + "%",
+          }}
+        />
+      ))}
     </div>
   );
 }
